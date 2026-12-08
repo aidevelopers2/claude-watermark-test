@@ -2,7 +2,7 @@
 
 This repository holds the data and scripts for one question: when an AI-written passage carries a statistical text watermark, how much of that watermark can a detector still find after the passage is rewritten?
 
-Claude's own watermark could not be tested, because Anthropic's detector is not public. Anthropic has said its watermark uses the technique Google DeepMind introduced, so this test uses **open** watermarks of that kind instead: the open SynthID-Text implementation and the KGW "green list" scheme, with keys we made up, on passages written by a small open model. The results describe how rewriting affects these open watermarks. They are not a measurement of Claude's watermark, and they say nothing about what Anthropic's detector would report for any text.
+Claude's own watermark could not be tested, because Anthropic's detector is not public. Anthropic has said its watermark uses the technique Google DeepMind introduced ([announcement](https://www.anthropic.com/news/claude-text-watermark)), so this test uses **open** watermarks of that kind instead: the open SynthID-Text implementation and the KGW "green list" scheme, with keys we made up, on passages written by a small open model. The results describe how rewriting affects these open watermarks. They are not a measurement of Claude's watermark, and they say nothing about what Anthropic's detector would report for any text.
 
 Run date: 27 November 2026. A summary is also published at https://removeclaudewatermark.com/watermark-test.
 
