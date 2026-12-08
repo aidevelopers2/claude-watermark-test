@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this data or code, please cite it as below."
+title: "Does rewriting remove a text watermark? An open test"
+abstract: >-
+  Data and scripts for a test of how rewriting affects open text watermarks
+  (the open SynthID-Text implementation and KGW) on 40 passages per scheme
+  from Qwen2.5-0.5B-Instruct. Claude's own watermark was not tested, because
+  its detector is not public.
+authors:
+  - name: "ClaudeRewrite team"
+    website: "https://removeclaudewatermark.com"
+type: dataset
+version: "2026-11-27"
+date-released: "2026-11-27"
+license: MIT
+url: "https://removeclaudewatermark.com/watermark-test"
+repository-code: "https://github.com/aidevelopers2/claude-watermark-test"
+keywords:
+  - text watermarking
+  - SynthID-Text
+  - KGW
+  - LLM watermark
+  - paraphrasing
+  - AI text detection
