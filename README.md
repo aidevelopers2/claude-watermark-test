@@ -1,6 +1,6 @@
 # Does rewriting remove a text watermark? An open test
 
-This repository holds the data and scripts for one question: when an AI-written passage carries a statistical text watermark, how much of that watermark can a detector still find after the passage is rewritten?
+This repository answers one question with published data and scripts: when an AI-written passage carries a statistical text watermark, how much of that watermark can a detector still find after the passage is rewritten?
 
 Claude's own watermark could not be tested, because Anthropic's detector is not public. Anthropic has said its watermark uses the technique Google DeepMind introduced ([announcement](https://www.anthropic.com/news/claude-text-watermark)), so this test uses **open** watermarks of that kind instead: the open SynthID-Text implementation and the KGW "green list" scheme, with keys we made up, on passages written by a small open model. The results describe how rewriting affects these open watermarks. They are not a measurement of Claude's watermark, and they say nothing about what Anthropic's detector would report for any text.
 
@@ -38,7 +38,7 @@ What the numbers show, in short:
 
 - Both open watermarks were found in 39 of 40 original passages.
 - After a full rewrite, the SynthID-Text detector flagged 0 of 40. The KGW detector still flagged 7 of 40. KGW ties each word choice only to the single token before it, so short runs of the original wording carry more of its signal.
-- Light rewrites leave the watermark in place. With about 40% of each passage left as it was, SynthID-Text still flagged 19 of 40 and KGW 33 of 40. With about 60% left, they flagged 37 and 39.
+- Leaving original wording in place keeps the watermark. With about 40% of each passage left as it was, SynthID-Text still flagged 19 of 40 and KGW 33 of 40. With about 60% left, they flagged 37 and 39.
 
 ## Setup
 
@@ -61,7 +61,7 @@ What the numbers show, in short:
 
 **Rewriting.** Every passage (unmarked, SynthID-Text and KGW) was rewritten in full by ClaudeRewrite's rewriting engine, an LLM-based rewriter. Two versions were tested: the version live on 27 November 2026 (`current` in the data) and the version live before it (`previous`). The engine's code is not public and is not in this repository; its outputs are, in `results/rewritten-*.jsonl`.
 
-**Partial rewrites.** `make_partial.py` keeps the opening sentences that make up about 20%, 40% or 60% of each watermarked passage exactly as they were and sends only the rest to the rewriter (the 27 Nov 2026 engine). `rewrite.mjs` joins the two parts again. These conditions show what a lighter rewrite, one that leaves part of the original wording in place, does to detection.
+**Partial rewrites.** `make_partial.py` keeps the opening sentences that make up about 20%, 40% or 60% of each watermarked passage exactly as they were and sends only the rest to the rewriter (the 27 Nov 2026 engine). `rewrite.mjs` joins the two parts again. These are spliced conditions, not natural light edits: they show what happens to detection when part of the original wording survives unchanged.
 
 ## Files
 
@@ -143,7 +143,7 @@ A rewriter engine is any ES module that exports `async function rewrite(text)` a
 
 ## Who made this
 
-Made by the ClaudeRewrite team, https://removeclaudewatermark.com. We make the rewriting tool tested here, so we are a vendor with an interest in the result. That is why every passage, score and script is published: you can check each number yourself.
+Made by the ClaudeRewrite team, https://removeclaudewatermark.com. We make the rewriting tool tested here, so we are a vendor with an interest in the result. So every passage, score and detector script is published: you can recount every number, and rerun the detectors on passages you generate yourself. The rewriter itself is closed source.
 
 ## Citation
 
